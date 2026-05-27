@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 mlruns/
 models/*/pipeline.pkl
+data/
