@@ -1,0 +1,81 @@
+data:
+  url: "https://archive.ics.uci.edu/ml/machine-learning-databases/00296/dataset_diabetes.zip"
+  raw_path: "data/raw/diabetic_data.csv"
+  na_values: ["?"]
+
+features:
+  target: "readmitted"
+  positive_label: "<30"
+  drop_cols:
+    - "encounter_id"
+    - "patient_nbr"
+    - "examide"       # single-value columns
+    - "citoglipton"
+  sensitive_cols:     # documented but not used for inference
+    - "race"
+    - "gender"
+    - "age"
+  numeric_cols:
+    - "time_in_hospital"
+    - "num_lab_procedures"
+    - "num_procedures"
+    - "num_medications"
+    - "number_outpatient"
+    - "number_emergency"
+    - "number_inpatient"
+    - "number_diagnoses"
+  categorical_cols:
+    - "race"
+    - "gender"
+    - "age"
+    - "admission_type_id"
+    - "discharge_disposition_id"
+    - "admission_source_id"
+    - "medical_specialty"
+    - "diag_1"
+    - "diag_2"
+    - "diag_3"
+    - "max_glu_serum"
+    - "A1Cresult"
+    - "metformin"
+    - "repaglinide"
+    - "nateglinide"
+    - "chlorpropamide"
+    - "glimepiride"
+    - "acetohexamide"
+    - "glipizide"
+    - "glyburide"
+    - "tolbutamide"
+    - "pioglitazone"
+    - "rosiglitazone"
+    - "acarbose"
+    - "miglitol"
+    - "troglitazone"
+    - "tolazamide"
+    - "insulin"
+    - "glyburide-metformin"
+    - "glipizide-metformin"
+    - "glimepiride-pioglitazone"
+    - "metformin-rosiglitazone"
+    - "metformin-pioglitazone"
+    - "change"
+    - "diabetesMed"
+    - "payer_code"
+    - "weight"
+
+model:
+  algorithm: "LogisticRegression"
+  random_state: 42
+  test_size: 0.2
+  params:
+    max_iter: 3000
+    C: 1.0
+    solver: "lbfgs"
+
+artifacts:
+  base_dir: "models"
+  version_prefix: "v"
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "diabetes-readmission"

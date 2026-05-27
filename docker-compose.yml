@@ -1,0 +1,20 @@
+services:
+  train:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./mlruns:/app/mlruns
+    entrypoint: python scripts/train.py --config configs/default.yaml
+    profiles: [train]
+
+  serve:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    environment:
+      - CONFIG_PATH=configs/default.yaml
+      - ARTIFACTS_DIR=models
+    profiles: [serve]
